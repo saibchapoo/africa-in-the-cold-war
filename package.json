@@ -1,0 +1,36 @@
+{
+  "name": "africa-in-the-cold-war",
+  "version": "1.0.0",
+  "description": "Interaktive historische Online-Dokumentation: Afrika im Kalten Krieg (Kongo und Angola)",
+  "scripts": {
+    "dev": "vite",
+    "build": "node scripts/build-geo.mjs && vite build",
+    "preview": "vite preview",
+    "test": "node scripts/check.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/saibchapoo/africa-in-the-cold-war.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/saibchapoo/africa-in-the-cold-war/issues"
+  },
+  "homepage": "https://github.com/saibchapoo/africa-in-the-cold-war#readme",
+  "dependencies": {
+    "d3-geo": "^3.1.2",
+    "three": "^0.187.0",
+    "topojson-client": "^3.1.0",
+    "topojson-simplify": "^3.0.3",
+    "world-atlas": "^2.0.2"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.0",
+    "topojson-server": "^3.0.1",
+    "vite": "^8.4.2"
+  },
+  "type": "module",
+  "private": true
+}
