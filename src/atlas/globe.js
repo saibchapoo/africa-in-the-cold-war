@@ -146,6 +146,7 @@ export class Globe {
   // ---------- Markierungen ----------
   setPins(list) {
     this.disposeGroup(this.pins);
+    if (this.pulse) this.pulse.visible = false;
     this.pinItems = list.map((e, i) => {
       const n = vec(e.ll).normalize();
       const g = new THREE.Group();
@@ -166,6 +167,13 @@ export class Globe {
   }
   selectPin(i) {
     (this.pinItems || []).forEach((p, j) => p.head.material.color.set(j === i ? 0xc8372b : (p.e.kind === 'capital' ? 0x9fb3bb : 0xf3ede2)));
+    const p = this.pinItems?.[i];
+    if (!this.pulse) {
+      this.pulse = new THREE.Mesh(new THREE.RingGeometry(0.03, 0.036, 48), new THREE.MeshBasicMaterial({ color: 0xff5a48, transparent: true, side: THREE.DoubleSide, depthWrite: false }));
+      this.scene.add(this.pulse);
+    }
+    this.pulse.visible = !!p;
+    if (p) { this.pulse.position.copy(p.n.clone().multiplyScalar(1.003)); this.pulse.lookAt(p.n.clone().multiplyScalar(2)); this.pulseT = 0; }
     this.kick();
   }
 
@@ -216,9 +224,12 @@ export class Globe {
     this.canvas.style.width = w + 'px'; this.canvas.style.height = h + 'px';
     this.camera.aspect = w / h;
     this.camera.fov = w < h ? 44 : 32;
+    if (this.shift) this.camera.setViewOffset(w, h, -this.shift * w, -(this.shiftY || 0) * h, w, h); else this.camera.clearViewOffset();
     this.camera.updateProjectionMatrix();
     this.kick();
   }
+  // Globus im Bild verschieben (Anteil der Breite/Höhe), z. B. damit links Platz für Text bleibt
+  setShift(x, y = 0) { this.shift = x; this.shiftY = y; this.resize(); }
   setActive(on) { this.active = on; if (on) this.kick(); }
   kick() { if (this.active && !this.raf) this.raf = requestAnimationFrame(this.loop); }
 
@@ -238,6 +249,10 @@ export class Globe {
     }
     if (this.anim < 1) { this.anim = Math.min(1, this.anim + dt * 0.9); this.applyGrow(this.anim); busy = true; }
     if (this.controls) { busy = this.controls.update() || busy; }
+    if (this.pulse?.visible) {
+      if (this.reduced) { this.pulse.scale.setScalar(1.6); this.pulse.material.opacity = 0.9; }
+      else { this.pulseT = (this.pulseT + dt * 0.7) % 1; this.pulse.scale.setScalar(1 + this.pulseT * 3.2); this.pulse.material.opacity = 1 - this.pulseT; busy = true; }
+    }
     if (this.spin) { const [lon, lat] = lonLat(this.camera.position); this.camera.position.copy(vec([lon + dt * this.spin, lat], this.camera.position.length())); this.camera.lookAt(0, 0, 0); busy = true; }
     this.sun.position.copy(this.camera.position).add(new THREE.Vector3(2, 3, 1));
     this.renderer.render(this.scene, this.camera);
