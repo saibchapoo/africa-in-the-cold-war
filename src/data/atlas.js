@@ -114,7 +114,7 @@ export const PLACES = {
   lissabon: [-9.14, 38.72], peking: [116.4, 39.9], pretoria: [28.19, -25.75], newyork: [-73.97, 40.75],
   leopoldville: [15.31, -4.32], elisabethville: [27.48, -11.66], stanleyville: [25.19, 0.52], bakwanga: [23.6, -6.15],
   ndola: [28.64, -12.97], luanda: [13.23, -8.84], huambo: [15.74, -12.78], cuito: [19.17, -15.16], quifangondo: [13.4, -8.75],
-  kolwezi: [25.47, -10.72], thysville: [14.9, -5.25], kinshasa: [15.31, -4.32], windhoek: [17.08, -22.56], alvor: [-8.59, 37.13],
+  kolwezi: [25.47, -10.72], fizi: [29.1, -4.3], thysville: [14.9, -5.25], kinshasa: [15.31, -4.32], windhoek: [17.08, -22.56], alvor: [-8.59, 37.13],
 };
 export const PLACE_NAMES = {
   washington: 'Washington', moskau: 'Moskau', havanna: 'Havanna', bruessel: 'Brüssel', lissabon: 'Lissabon', peking: 'Peking',
@@ -157,7 +157,7 @@ export const STEPS = [
       { from: 'bruessel', to: 'elisabethville', k: 'eco', l: 'Belgische Bergbauinteressen stützen die Sezession Katangas', src: ['schmidt'] },
       { from: 'newyork', to: 'leopoldville', k: 'un', l: 'ONUC: bis zu fast 20.000 UN-Soldaten', src: ['onuc', 'res143'] },
       { from: 'moskau', to: 'leopoldville', k: 'mil', l: 'Sowjetische Transportflugzeuge, Lastwagen und Techniker für Lumumba', src: ['ms-congo', 'namikas'] },
-      { from: 'washington', to: 'leopoldville', k: 'pol', l: 'CIA: Pläne gegen Lumumba, Geld für Kasavubu und Mobutu', src: ['dulles', 'frus23-1'] },
+      { from: 'washington', to: 'leopoldville', k: 'pol', l: 'CIA: Pläne gegen Lumumba, ab September Geld für Mobutu', src: ['dulles', 'frus23-19'] },
     ],
   },
   {
@@ -171,7 +171,7 @@ export const STEPS = [
       { at: 'ndola', ti: 'Tod Hammarskjölds', d: '17./18.09.1961', tx: 'Der UN-Generalsekretär stirbt bei einem Flugzeugabsturz. Ein UN-Bericht hält 2017 einen Angriff für plausibel.', src: ['othman'] },
     ],
     rel: [
-      { from: 'washington', to: 'leopoldville', k: 'pol', l: 'CIA finanziert Mobutu und die Gruppe um Kasavubu', src: ['frus23-1'] },
+      { from: 'washington', to: 'leopoldville', k: 'pol', l: 'CIA finanziert Mobutu und die von ihm eingesetzte Regierung', src: ['frus23-19', 'frus23-1'] },
       { from: 'bruessel', to: 'elisabethville', k: 'mil', l: 'Belgische Offiziere und Berater in Katanga', src: ['kamer', 'schmidt'] },
       { from: 'newyork', to: 'leopoldville', k: 'un', l: 'ONUC bleibt im Land', src: ['onuc'] },
       { from: 'moskau', to: 'leopoldville', k: 'pol', l: 'Sowjetunion unterstützt Lumumba nur noch rhetorisch', src: ['khrushchev', 'namikas'] },
@@ -182,13 +182,13 @@ export const STEPS = [
     text: 'Katanga ist seit 1963 wieder Teil des Kongo. 1964 erheben sich im Osten Anhänger Lumumbas. USA und Belgien helfen der Regierung militärisch. Am 25. November 1965 macht sich Mobutu zum Präsidenten.',
     src: ['ms-congo', 'frus23', 'onuc'],
     events: [
-      { at: 'stanleyville', ti: 'Simba-Aufstand und „Dragon Rouge“', d: '1964', tx: 'Rebellen erobern Stanleyville. Im November 1964 landen belgische Fallschirmjäger aus US-Flugzeugen.', src: ['ms-congo', 'frus23'] },
+      { at: 'stanleyville', ti: 'Simba-Aufstand und „Dragon Rouge“', d: '1964', tx: 'Rebellen erobern im August 1964 Stanleyville. Im November 1964 landen belgische Fallschirmjäger aus US-Flugzeugen.', src: ['ms-congo', 'frus23-334'] },
       { at: 'leopoldville', ti: 'Mobutu wird Präsident', d: '25.11.1965', tx: 'Mobutu putscht ein zweites Mal und regiert bis 1997.', src: ['ms-congo', 'frus23-1'] },
     ],
     rel: [
-      { from: 'washington', to: 'leopoldville', k: 'mil', l: 'Paramilitärische und Luftunterstützung der USA', src: ['frus23'] },
-      { from: 'bruessel', to: 'stanleyville', k: 'mil', l: 'Belgische Fallschirmjäger (Operation Dragon Rouge)', src: ['ms-congo'] },
-      { from: 'havanna', to: 'stanleyville', k: 'mil', l: 'Kubanische Gruppe unter Che Guevara bei den Aufständischen im Osten (1965)', src: ['nsa67'] },
+      { from: 'washington', to: 'leopoldville', k: 'mil', l: 'Paramilitärische und Luftunterstützung der USA', src: ['frus23-1'] },
+      { from: 'bruessel', to: 'stanleyville', k: 'mil', l: 'Belgische Fallschirmjäger (Operation Dragon Rouge)', src: ['ms-congo', 'frus23-334'] },
+      { from: 'havanna', to: 'fizi', k: 'mil', l: 'Kubanische Gruppe unter Che Guevara bei den Aufständischen im Osten (1965)', src: ['nsa67'] },
     ],
   },
   {
