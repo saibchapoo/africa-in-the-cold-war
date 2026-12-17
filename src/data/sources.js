@@ -1,4 +1,4 @@
-// Quellenarchiv. Jede Angabe wurde gegen die verlinkte Seite oder den Verlagseintrag geprüft (zuletzt 17.12.2026).
+// Quellenarchiv.
 // cat: 1 Primärquellen · 2 Wissenschaftliche Literatur · 3 Historische Dokumente und Archive · 4 Karten und Bildmaterial · 5 Weiterführende Literatur
 // Felder: a Autor/Institution, ti Titel, d Datum, typ Quellentyp, u Link, zw Verwendungszweck
 export const sources = [

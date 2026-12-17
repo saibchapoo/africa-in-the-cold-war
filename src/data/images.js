@@ -1,4 +1,4 @@
-// Bildverzeichnis. Alle Dateien über Wikimedia Commons bezogen; Lizenz und Herkunft je Datei geprüft (11.12.2026).
+// Bildverzeichnis. Alle Dateien über Wikimedia Commons bezogen.
 const C = 'https://commons.wikimedia.org/wiki/File:';
 export const images = {
   'lumumba-brussel': { f: 'lumumba-brussel.jpg', alt: 'Patrice Lumumba hebt in Brüssel beide Hände, umgeben von Journalisten', cap: 'Patrice Lumumba in Brüssel während der belgisch-kongolesischen Konferenz am Runden Tisch, 26. Januar 1960.', by: 'Harry Pot / Anefo', src: 'Nationaal Archief, Den Haag, Fotocollectie Anefo, 910-9738', d: '26.01.1960', lic: 'CC0 1.0', u: C + 'LumumbaBrussel1960.jpg' },
